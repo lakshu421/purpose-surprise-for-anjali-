@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Anjali ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffd1ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts Background */
+        .bg-heart {
+            position: absolute;
+            bottom: -100px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 2rem;
+            animation: floatUp 10s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 90%;
+            width: 350px;
+            z-index: 10;
+            transition: transform 0.3s;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: #444;
+            font-size: 1.1rem;
+            margin: 20px 0;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+        }
+
+        button {
+            background: #ff4d6d;
+            border: none;
+            padding: 12px 30px;
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Hidden Proposal Section */
+        #proposal {
+            display: none;
+        }
+
+        /* Flower/Confetti Animation */
+        .confetti {
+            position: absolute;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            background: #f00;
+            animation: fall 3s linear forwards;
+            z-index: 20;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+        
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            background: white;
+            padding: 5px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-animation"></div>
+
+    <div class="card">
+        <div id="initial-screen">
+            <div class="photo-frame">🌹</div>
+            <h1>Hey Anjali,</h1>
+            <p>Mere paas tumhare liye ek chhota sa surprise hai...</p>
+            <button onclick="showProposal()">Open Surprise ✨</button>
+        </div>
+
+        <div id="proposal">
+            <h1>Will You Be Mine?</h1>
+            <p>Tumhare bina sab adhoora lagta hai. <br> Kya tum meri Valentine banogi?</p>
+            <div class="btn-group">
+                <button onclick="acceptLove()">YES, I Will! 💖</button>
+            </div>
+        </div>
+        
+        <div id="success" style="display:none;">
+            <div class="photo-frame">💑</div>
+            <h1>I Love You! ❤️</h1>
+            <p>Thanks for making me the luckiest person!</p>
+        </div>
+    </div>
+
+    <script>
+        // Generate Floating Background Hearts
+        function createHearts() {
+            const container = document.getElementById('bg-animation');
+            for(let i=0; i<20; i++) {
+                let heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.classList.add('bg-heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        function showProposal() {
+            document.getElementById('initial-screen').style.display = 'none';
+            document.getElementById('proposal').style.display = 'block';
+        }
+
+        function acceptLove() {
+            document.getElementById('proposal').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            showerConfetti();
+        }
+
+        function showerConfetti() {
+            const colors = ['#ff0a54', '#ff477e', '#ff7096', '#ff85a1', '#fbb1bd'];
+            for (let i = 0; i < 100; i++) {
+                let confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(confetti);
+            }
+        }
+    </script>
+</body>
+</html>
